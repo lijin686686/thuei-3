@@ -2,6 +2,7 @@
 # coding=utf8
 import sys
 import os
+from pathlib import Path
 import cv2
 import time
 import queue
@@ -22,6 +23,7 @@ if sys.version_info.major == 2:
     sys.exit(0)
 
 HWSONAR = Sonar.Sonar() #超声波传感器
+SDK_DIR = Path(__file__).resolve().parent
 
 QUEUE_RPC = queue.Queue(10)
 
@@ -91,7 +93,7 @@ def startTruckPi():
     threading.Thread(target=MjpgServer.startMjpgServer,
                      daemon=True).start()  # mjpg流服务器
     
-    loading_picture = cv2.imread('/home/pi/MiniPi/CameraCalibration/loading.jpg')
+    loading_picture = cv2.imread(str(SDK_DIR / 'CameraCalibration' / 'loading.jpg'))
     cam = Camera.Camera()  # 相机读取
     cam.camera_open()
     Running.cam = cam

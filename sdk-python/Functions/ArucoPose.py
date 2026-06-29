@@ -34,7 +34,7 @@ DICTIONARIES = {
     'DICT_7X7_250': cv2.aruco.DICT_7X7_250,
 }
 
-DEFAULT_CALIBRATION_PARAM = '/root/thuei-1/sdk-python/CameraCalibration/calibration_param.npz'
+DEFAULT_CALIBRATION_PARAM = os.path.join(SDK_DIR, 'CameraCalibration', 'calibration_param.npz')
 
 
 @dataclass

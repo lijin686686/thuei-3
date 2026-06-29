@@ -3,12 +3,14 @@
 import argparse
 import select
 import sys
+from pathlib import Path
 import termios
 import time
 import tty
 
-sys.path.append('/root/thuei-1/sdk-python/')
-
+_SDK_DIR = next(path for path in Path(__file__).resolve().parents if (path / 'yaml_handle.py').exists())
+if str(_SDK_DIR) not in sys.path:
+    sys.path.insert(0, str(_SDK_DIR))
 from ArmIK.ArmMoveIK import ArmIK
 import HiwonderSDK.Board as Board
 import HiwonderSDK.mecanum as mecanum

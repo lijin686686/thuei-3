@@ -2,10 +2,14 @@
 # encoding: utf-8
 import os
 import sys
+from pathlib import Path
 import time
 import threading
 import sqlite3 as sql
-sys.path.append('/root/thuei-1/sdk-python/')
+_SDK_DIR = next(path for path in Path(__file__).resolve().parents if (path / 'yaml_handle.py').exists())
+if str(_SDK_DIR) not in sys.path:
+    sys.path.insert(0, str(_SDK_DIR))
+ACTION_GROUP_DIR = _SDK_DIR / 'ActionGroups'
 import yaml_handle
 import HiwonderSDK.Board as Board
 
@@ -29,7 +33,7 @@ def runAction(actNum):
     global online_action_times
     if actNum is None:
         return
-    actNum = "/root/thuei-1/sdk-python/ActionGroups/" + actNum + ".d6a"
+    actNum = str(ACTION_GROUP_DIR / f'{actNum}.d6a')
     stopRunning = False
     if os.path.exists(actNum) is True:
         if runningAction is False:

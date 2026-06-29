@@ -1,3 +1,7 @@
+from pathlib import Path
+
+CALIBRATION_DIR = Path(__file__).resolve().parent
+
 #相邻两个角点间的实际距离，单位cm
 corners_length = 2.1
 
@@ -8,10 +12,10 @@ square_length = 3
 calibration_size = (7, 7)
 
 #采集标定图像存储路径
-save_path = '/root/thuei-1/sdk-python/CameraCalibration/calibration_images/'
+save_path = str(CALIBRATION_DIR / 'calibration_images') + '/'
 
 #标定参数存储路径
-calibration_param_path = '/root/thuei-1/sdk-python/CameraCalibration/calibration_param'
+calibration_param_path = str(CALIBRATION_DIR / 'calibration_param')
 
 #映射参数存储路径
-map_param_path = '/root/thuei-1/sdk-python/CameraCalibration/map_param'
+map_param_path = str(CALIBRATION_DIR / 'map_param')

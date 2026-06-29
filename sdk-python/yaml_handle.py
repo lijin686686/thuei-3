@@ -1,6 +1,10 @@
+from pathlib import Path
+
 import yaml
-lab_file_path = '/root/thuei-1/sdk-python/lab_config.yaml'
-Deviation_file_path = '/root/thuei-1/sdk-python/Deviation.yaml'
+
+SDK_DIR = Path(__file__).resolve().parent
+lab_file_path = str(SDK_DIR / 'lab_config.yaml')
+Deviation_file_path = str(SDK_DIR / 'Deviation.yaml')
 
 def get_yaml_data(yaml_file):
     file = open(yaml_file, 'r', encoding='utf-8')

@@ -2,15 +2,18 @@
 # coding=utf8
 import os
 import sys
+from pathlib import Path
 import time
 
-sys.path.append('/root/thuei-1/sdk-python/')
+_SDK_DIR = next(path for path in Path(__file__).resolve().parents if (path / 'yaml_handle.py').exists())
+if str(_SDK_DIR) not in sys.path:
+    sys.path.insert(0, str(_SDK_DIR))
 from smbus2 import SMBus, i2c_msg
 
 I2C_BUS = 7
 I2C_ADDR = 0x7A
 MOTOR_REG_BASE = 31
-CONFIG_PATH = '/root/thuei-1/sdk-python/HiwonderSDK/motor_config.yaml'
+CONFIG_PATH = str(_SDK_DIR / 'HiwonderSDK' / 'motor_config.yaml')
 
 WHEEL_NAMES = {
     1: '左前轮',

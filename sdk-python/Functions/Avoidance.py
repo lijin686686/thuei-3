@@ -1,8 +1,10 @@
 #!/usr/bin/python3
 #coding=utf8
 import sys
-sys.path.append('/home/pi/MasterPi')
-sys.path.append('/root/thuei-1/sdk-python/')
+from pathlib import Path
+_SDK_DIR = next(path for path in Path(__file__).resolve().parents if (path / 'yaml_handle.py').exists())
+if str(_SDK_DIR) not in sys.path:
+    sys.path.insert(0, str(_SDK_DIR))
 import cv2
 import browser_preview
 import time

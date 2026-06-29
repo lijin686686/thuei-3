@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 import os
 import sys
-sys.path.append('/root/thuei-1/sdk-python/')
+from pathlib import Path
+_SDK_DIR = next(path for path in Path(__file__).resolve().parents if (path / 'yaml_handle.py').exists())
+if str(_SDK_DIR) not in sys.path:
+    sys.path.insert(0, str(_SDK_DIR))
 import time
 import yaml_handle
 # OPi.GPIO is unavailable on this board image; disable GPIO-only helpers.
