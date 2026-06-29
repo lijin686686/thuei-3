@@ -3,15 +3,41 @@
 import sys
 sys.path.append('/root/thuei-1/sdk-python/')
 import math
+import os
 import threading
+
+import yaml
+
 import HiwonderSDK.Board as Board
+
+def _load_motor_config():
+    config_path = os.path.join(os.path.dirname(__file__), 'motor_config.yaml')
+    default_dir = [1, 1, 1, 1]
+    default_map = [1, 2, 3, 4]
+    if not os.path.exists(config_path):
+        return default_dir, default_map
+
+    with open(config_path, 'r', encoding='utf-8') as f:
+        data = yaml.safe_load(f) or {}
+
+    wheel_init_dir = data.get('wheel_init_dir', default_dir)
+    wheel_init_map = data.get('wheel_init_map', default_map)
+    return wheel_init_dir, wheel_init_map
+
 
 class MecanumChassis:
     # A = 67  # mm
     # B = 59  # mm
     # WHEEL_DIAMETER = 65  # mm
 
-    def __init__(self, a=67, b=59, wheel_diameter=65, wheel_init_dir=[1, 1, 1, 1], wheel_init_map=[1,2,3,4]):
+    def __init__(self, a=67, b=59, wheel_diameter=65, wheel_init_dir=None, wheel_init_map=None):
+        if wheel_init_dir is None or wheel_init_map is None:
+            config_dir, config_map = _load_motor_config()
+            if wheel_init_dir is None:
+                wheel_init_dir = config_dir
+            if wheel_init_map is None:
+                wheel_init_map = config_map
+
         self.a = a
         self.b = b
         self.wheel_diameter = wheel_diameter

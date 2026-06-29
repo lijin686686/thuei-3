@@ -31,7 +31,7 @@ class Sonar:
     __RGB2_B_BREATHING_CYCLE = 14
     def __init__(self):
         self.i2c_addr = 0x77
-        self.i2c = 1
+        self.i2c = 7
         self.Pixels = [0,0]
         self.RGBMode = 0
 

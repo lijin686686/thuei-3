@@ -3,6 +3,7 @@
 import sys
 sys.path.append('/root/thuei-1/sdk-python/')
 import cv2
+import browser_preview
 import time
 import Camera
 import threading
@@ -74,24 +75,9 @@ def setBuzzer(timer):
     Board.setBuzzer(0)
     
 
-#设置扩展板的RGB灯颜色使其跟要追踪的颜色一致
+# 扩展板 RGB 灯在当前硬件/镜像上不可用，保留空函数避免影响机械臂分拣流程。
 def set_rgb(color):
-    if color == "red":
-        Board.RGB.setPixelColor(0, Board.PixelColor(255, 0, 0))
-        Board.RGB.setPixelColor(1, Board.PixelColor(255, 0, 0))
-        Board.RGB.show()
-    elif color == "green":
-        Board.RGB.setPixelColor(0, Board.PixelColor(0, 255, 0))
-        Board.RGB.setPixelColor(1, Board.PixelColor(0, 255, 0))
-        Board.RGB.show()
-    elif color == "blue":
-        Board.RGB.setPixelColor(0, Board.PixelColor(0, 0, 255))
-        Board.RGB.setPixelColor(1, Board.PixelColor(0, 0, 255))
-        Board.RGB.show()
-    else:
-        Board.RGB.setPixelColor(0, Board.PixelColor(0, 0, 0))
-        Board.RGB.setPixelColor(1, Board.PixelColor(0, 0, 0))
-        Board.RGB.show()
+    return None
 
 count = 0
 _stop = False
@@ -368,17 +354,15 @@ if __name__ == '__main__':
     init()
     start()
     __target_color = ('red', 'green', 'blue')
-    cap = cv2.VideoCapture('http://127.0.0.1:8080?action=stream')
+    cap = cv2.VideoCapture(0)
+    browser_preview.start()
     while True:
         ret,img = cap.read()
         if ret:
             frame = img.copy()
             Frame = run(frame)  
             frame_resize = cv2.resize(Frame, (320, 240))
-            cv2.imshow('frame', frame_resize)
-            key = cv2.waitKey(1)
-            if key == 27:
-                break
+            browser_preview.show(frame_resize)
         else:
             time.sleep(0.01)
-    cv2.destroyAllWindows()
+    cap.release()

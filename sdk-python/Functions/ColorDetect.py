@@ -3,6 +3,7 @@
 import sys
 sys.path.append('/root/thuei-1/sdk-python/')
 import cv2
+import browser_preview
 import time
 import threading
 import yaml_handle
@@ -313,19 +314,16 @@ def run(img):
 if __name__ == '__main__':
     init()
     start()
-    cap = cv2.VideoCapture('http://127.0.0.1:8080?action=stream')
+    cap = cv2.VideoCapture(0)
+    browser_preview.start()
     while True:
         ret,img = cap.read()
         if ret:
             frame = img.copy()
             Frame = run(frame)  
             frame_resize = cv2.resize(Frame, (320, 240))
-            cv2.imshow('frame', frame_resize)
-            key = cv2.waitKey(1)
-            if key == 27:
-                break
+            browser_preview.show(frame_resize)
         else:
             time.sleep(0.01)
     cap.release()
-    cv2.destroyAllWindows()
 
